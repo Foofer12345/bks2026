@@ -181,32 +181,30 @@
      CREW
      ───────────────────────────────────────────────────────── */
   .crew-grid{
-    display:grid;gap:10px;
-    grid-template-columns:repeat(2,1fr);
+    display:grid;gap:8px;
+    grid-template-columns:repeat(3,1fr);
   }
-  @media (min-width:560px){ .crew-grid{grid-template-columns:repeat(3,1fr)} }
-  @media (min-width:900px){ .crew-grid{grid-template-columns:repeat(6,1fr)} }
+  @media (min-width:560px){ .crew-grid{grid-template-columns:repeat(6,1fr)} }
   .crew-card{
     background:var(--paper);
     border:2px solid var(--black);
-    aspect-ratio:1/1.15;
-    padding:14px;display:flex;flex-direction:column;justify-content:space-between;
-    position:relative;overflow:hidden;
-    transition:transform .25s var(--ease);
+    padding:10px 8px 9px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    transition:transform .2s var(--ease);
   }
-  .crew-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--black)}
+  .crew-card:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--black)}
   .crew-card .num{
-    font-family:var(--font-display);font-size:14px;letter-spacing:.04em;color:var(--grey-2);
+    font-family:var(--font-display);font-size:11px;letter-spacing:.04em;color:var(--grey-2);line-height:1;
   }
   .crew-card .name{
     font-family:var(--font-display);font-weight:400;
-    font-size:clamp(28px, 4vw, 44px);line-height:.85;letter-spacing:-.01em;
+    font-size:clamp(18px, 3vw, 24px);line-height:.95;letter-spacing:-.01em;
     text-transform:uppercase;color:var(--black);
   }
   .crew-card .role{
-    font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
     color:var(--lime-deep);
-    margin-top:6px;
+    line-height:1;
   }
   .crew-card.driver{background:var(--lime)}
   .crew-card.driver .role{color:var(--black);font-weight:800}
@@ -270,8 +268,31 @@
   /* ─────────────────────────────────────────────────────────
      LINEUP (days + picks)
      ───────────────────────────────────────────────────────── */
-  .day-block{margin-bottom:36px}
-  .day-block:last-child{margin-bottom:0}
+  /* Day-tabs */
+  .day-tabs{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;
+  }
+  .day-tab{
+    flex:1 1 0;min-width:0;
+    background:transparent;color:currentColor;
+    border:2px solid currentColor;
+    padding:14px 12px 12px;
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(20px,3vw,28px);line-height:1;letter-spacing:-.01em;
+    text-transform:uppercase;text-align:left;
+    cursor:pointer;
+    transition:all .2s var(--ease);
+    display:flex;flex-direction:column;gap:4px;
+    min-height:64px;
+  }
+  .day-tab .tab-date{font-family:var(--font-sans);font-size:10px;font-weight:700;letter-spacing:.22em;opacity:.6}
+  .day-tab[aria-selected="true"]{background:var(--lime);color:var(--black);border-color:var(--lime)}
+  .day-tab[aria-selected="true"] .tab-date{opacity:1;color:var(--black)}
+  .day-tab:hover{background:rgba(132,247,10,.1)}
+  .day-tab[aria-selected="true"]:hover{background:var(--lime)}
+
+  .day-block{display:none}
+  .day-block.active{display:block}
   .day-head{
     display:flex;align-items:baseline;justify-content:space-between;gap:14px;
     margin-bottom:18px;border-bottom:2px solid currentColor;padding-bottom:10px;
@@ -432,57 +453,83 @@
         <div class="meta">één team · drie dagen</div>
       </div>
       <div class="crew-grid reveal">
-        <div class="crew-card"><div class="num">01</div><div class="name">Jona</div><div class="role">Crew</div></div>
-        <div class="crew-card"><div class="num">02</div><div class="name">Levi</div><div class="role">Crew</div></div>
-        <div class="crew-card"><div class="num">03</div><div class="name">Jan</div><div class="role">Crew</div></div>
-        <div class="crew-card"><div class="num">04</div><div class="name">Jelle</div><div class="role">Crew</div></div>
-        <div class="crew-card driver"><div class="num">05</div><div class="name">Michiel</div><div class="role">Driver · Auto</div></div>
-        <div class="crew-card"><div class="num">06</div><div class="name">Chris</div><div class="role">Crew</div></div>
+        <div class="crew-card driver"><div class="num">01</div><div class="name">Chris</div><div class="role">Solo · Essen</div></div>
+        <div class="crew-card"><div class="num">02</div><div class="name">Jan</div><div class="role">Crew</div></div>
+        <div class="crew-card"><div class="num">03</div><div class="name">Jelle</div><div class="role">Crew</div></div>
+        <div class="crew-card"><div class="num">04</div><div class="name">Jona</div><div class="role">Crew</div></div>
+        <div class="crew-card"><div class="num">05</div><div class="name">Levi</div><div class="role">Crew</div></div>
+        <div class="crew-card driver"><div class="num">06</div><div class="name">Michiel</div><div class="role">Driver · Dordrecht</div></div>
       </div>
     </div>
   </section>
 
   <!-- ─────────────────────────────────────────────────────────
-       TRIP
+       TRIP — Heen · Plek · Terug
        ───────────────────────────────────────────────────────── -->
-  <section class="lime" aria-labelledby="t-trip">
+  <section aria-labelledby="t-trip">
     <div class="wrap">
       <div class="section-h reveal">
         <div>
           <div class="eyebrow">De Reis</div>
-          <h2 id="t-trip">Heen · Terug · Plek</h2>
+          <h2 id="t-trip">Heen · Plek · Terug</h2>
         </div>
-        <div class="meta">±1u15 rijden vanuit Dordrecht</div>
+        <div class="meta">±1u15 vanuit Dordrecht · Chris solo uit Essen</div>
       </div>
-      <div class="trip-grid reveal">
-        <div class="trip-card accent">
-          <div class="t-label">Heenreis</div>
-          <div class="t-title">Vrijdag · 10:00</div>
-          <div class="t-rows">
-            <div class="t-row"><div class="k">Vertrek</div><div class="v">Dordrecht · 10:00</div></div>
-            <div class="t-row"><div class="k">Auto</div><div class="v">Michiel rijdt · 6 man + kit</div></div>
-            <div class="t-row"><div class="k">Aankomst</div><div class="v">±11:30 Beekse Bergen</div></div>
-            <div class="t-row"><div class="k">Check-in</div><div class="v">Glamping Secret Field</div></div>
-          </div>
+
+      <!-- 1. Heenreis (wit) -->
+      <div class="trip-card reveal" style="margin-bottom:14px">
+        <div class="t-label">Heenreis · Vrijdag 12 juni</div>
+        <div class="t-title">10:00 · vertrek</div>
+        <div class="t-rows">
+          <div class="t-row"><div class="k">Dordrecht</div><div class="v">Michiel rijdt · Jan · Jelle · Jona · Levi (5 man + kit) · 10:00</div></div>
+          <div class="t-row"><div class="k">Essen</div><div class="v">Chris rijdt solo vanuit Essen (DE) · ±2 uur, treffen op locatie</div></div>
+          <div class="t-row"><div class="k">Aankomst</div><div class="v">±11:30 Beekse Bergen · meet-up bij de Secret Field check-in</div></div>
         </div>
-        <div class="trip-card">
-          <div class="t-label">Terugreis</div>
-          <div class="t-title">Maandag 15 juni</div>
-          <div class="t-rows">
-            <div class="t-row"><div class="k">Vertrek</div><div class="v">Beekse Bergen ochtend</div></div>
-            <div class="t-row"><div class="k">Aankomst</div><div class="v">Dordrecht · maandag</div></div>
-            <div class="t-row"><div class="k">Auto</div><div class="v">Michiel terug</div></div>
-            <div class="t-row"><div class="k">Sfeer</div><div class="v">Slaap-coma · kaas-tosti</div></div>
-          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Onze plek (lime) -->
+  <section class="lime" aria-labelledby="t-plek">
+    <div class="wrap">
+      <div class="section-h reveal">
+        <div>
+          <div class="eyebrow">Onze plek</div>
+          <h2 id="t-plek">Glamping · Secret Field</h2>
         </div>
-        <div class="trip-card" style="grid-column:1/-1">
-          <div class="t-label">Onze plek</div>
-          <div class="t-title">Glamping · Secret Field</div>
-          <div class="t-rows">
-            <div class="t-row"><div class="k">Type</div><div class="v">Ingerichte tent met bedden · op het terrein</div></div>
-            <div class="t-row"><div class="k">Buren</div><div class="v">De rust van het bos · lopen naar de mainstages</div></div>
-            <div class="t-row"><div class="k">Bonus</div><div class="v">Eigen douches & toiletten · geen festival-rij 's ochtends</div></div>
-          </div>
+        <div class="meta">eigen tent · eigen douches</div>
+      </div>
+      <div class="trip-card accent reveal">
+        <div class="t-label">De thuisbasis</div>
+        <div class="t-title">Drie nachten</div>
+        <div class="t-rows">
+          <div class="t-row"><div class="k">Type</div><div class="v">Ingerichte tent met bedden · op het terrein</div></div>
+          <div class="t-row"><div class="k">Locatie</div><div class="v">Secret Field · rustig bosgedeelte · loopafstand mainstages</div></div>
+          <div class="t-row"><div class="k">Bonus</div><div class="v">Eigen douches &amp; toiletten · geen festival-rij 's ochtends</div></div>
+          <div class="t-row"><div class="k">Check-in</div><div class="v">Vrijdag vanaf 12:00 · meld je aan bij Glamping reception</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Terugreis (wit) -->
+  <section aria-labelledby="t-back">
+    <div class="wrap">
+      <div class="section-h reveal">
+        <div>
+          <div class="eyebrow">Terugreis</div>
+          <h2 id="t-back">Maandag 15 juni</h2>
+        </div>
+        <div class="meta">slaap-coma onderweg</div>
+      </div>
+      <div class="trip-card reveal">
+        <div class="t-label">Naar huis</div>
+        <div class="t-title">Ochtend · vertrek</div>
+        <div class="t-rows">
+          <div class="t-row"><div class="k">Vertrek</div><div class="v">Beekse Bergen ochtend · check-out Secret Field</div></div>
+          <div class="t-row"><div class="k">Dordrecht</div><div class="v">5 man met Michiel · kaas-tosti onderweg</div></div>
+          <div class="t-row"><div class="k">Essen</div><div class="v">Chris alleen terug naar Essen</div></div>
+          <div class="t-row"><div class="k">Sfeer</div><div class="v">Stil in de auto · alvast plannen voor BKS '27</div></div>
         </div>
       </div>
     </div>
@@ -521,8 +568,15 @@
         <div class="meta">curated · 16 acts uit de lineup</div>
       </div>
 
+      <!-- Day tabs -->
+      <div class="day-tabs reveal" role="tablist" aria-label="Kies een dag">
+        <button class="day-tab" role="tab" data-day="vr" aria-selected="true" aria-controls="day-vr">Vrijdag<span class="tab-date">12/6 · arrival</span></button>
+        <button class="day-tab" role="tab" data-day="za" aria-selected="false" aria-controls="day-za">Zaterdag<span class="tab-date">13/6 · piek</span></button>
+        <button class="day-tab" role="tab" data-day="zo" aria-selected="false" aria-controls="day-zo">Zondag<span class="tab-date">14/6 · closer</span></button>
+      </div>
+
       <!-- Vrijdag -->
-      <div class="day-block">
+      <div class="day-block active" id="day-vr" role="tabpanel">
         <div class="day-head reveal">
           <div class="name">Vrijdag · 12/6</div>
           <div class="date">Dag 1 · arrival</div>
@@ -565,7 +619,7 @@
       </div>
 
       <!-- Zaterdag -->
-      <div class="day-block">
+      <div class="day-block" id="day-za" role="tabpanel">
         <div class="day-head reveal">
           <div class="name">Zaterdag · 13/6</div>
           <div class="date">Dag 2 · piek</div>
@@ -609,7 +663,7 @@
       </div>
 
       <!-- Zondag -->
-      <div class="day-block">
+      <div class="day-block" id="day-zo" role="tabpanel">
         <div class="day-head reveal">
           <div class="name">Zondag · 14/6</div>
           <div class="date">Dag 3 · closing</div>
@@ -685,12 +739,12 @@
         </div>
       </div>
       <div class="tips-grid reveal">
-        <article class="tip"><div class="t-l">Cash</div><h3 class="t-t">Token-systeem</h3><p class="t-b">BKS is volledig cashless · top je BKS-account vooraf op om wachtrijen bij pinmuntjes-stations te vermijden.</p></article>
-        <article class="tip"><div class="t-l">Connect</div><h3 class="t-t">Meeting point</h3><p class="t-b">Spreek één vaste plek af — bv. de boom-met-vlag bij The Floor — voor als telefoon-bereik wegvalt.</p></article>
-        <article class="tip"><div class="t-l">Hydratie</div><h3 class="t-t">Waterstation kennen</h3><p class="t-b">Gratis water-tappunten verspreid over het terrein · breng een herbruikbare fles · scheelt rijen + euros.</p></article>
+        <article class="tip"><div class="t-l">Betalen</div><h3 class="t-t">Alles met PIN</h3><p class="t-b">Geen tokens dit jaar · alles wordt overal gewoon met PIN/contactloos betaald. Zorg dat je pas en je telefoon zijn opgeladen.</p></article>
+        <article class="tip"><div class="t-l">Meeting point</h3><h3 class="t-t">De mooie dames @ The Floor</h3><p class="t-b">Bij telefoon-zoekgeraak: spreek af bij de mooie dames bij The Floor. Iedereen weet 't, niemand verdwaalt.</p></article>
+        <article class="tip"><div class="t-l">Bier</div><h3 class="t-t">Bier-strategie</h3><p class="t-b">Tap-bier bij elke stage · maar voor Jelle: zoek de <b>speciaalbierbar</b> op het terrein voor de echte IPAs en sours. Verder: Stelz voor in de zon.</p></article>
         <article class="tip"><div class="t-l">Slaap</div><h3 class="t-t">Ochtenden rustig</h3><p class="t-b">Glamping is stil tot 11:00 · gun jezelf 6+ uur · powernap om 16:00 verlengt de avond.</p></article>
-        <article class="tip"><div class="t-l">Plan B</div><h3 class="t-t">Bij regen</h3><p class="t-b">Casbah Stage zit overdekt · The Floor heeft groot tentdoek · check radar 's middags.</p></article>
-        <article class="tip"><div class="t-l">Eten</div><h3 class="t-t">Vroeg eten</h3><p class="t-b">Rond 17:00 zijn de food trucks net open en nog vrij van rij · plan dan een echte maaltijd voor de avond-acts.</p></article>
+        <article class="tip"><div class="t-l">Plan B</div><h3 class="t-t">Bij regen</h3><p class="t-b">Casbah Stage zit overdekt · The Floor heeft groot tentdoek · check radar 's middags voor je naar de mainstages loopt.</p></article>
+        <article class="tip"><div class="t-l">Connectivity</div><h3 class="t-t">Spaar je batterij</h3><p class="t-b">Telefoon op vliegtuig-stand tussen acts · powerbank in de tent laden 's nachts · maak screenshots van timetables zodat je offline-versie hebt.</p></article>
       </div>
     </div>
   </section>
@@ -701,6 +755,9 @@
   <div class="mark">BKS '26</div>
   <div class="tag">Connected through music</div>
   <div class="src">Lineup · bestkeptsecret.nl &middot; Weer · open-meteo.com</div>
+  <div class="src" style="margin-top:18px">
+    made by <a href="https://vheusden.nl" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime);font-weight:700;letter-spacing:.06em">HEUS'</a>
+  </div>
 </footer>
 
 <script>
@@ -868,9 +925,10 @@ const PACK = [
   {id:'tickets', label:'Tickets · digital (BKS-app)', cat:'essentials'},
   {id:'id',      label:'ID-bewijs',                   cat:'essentials'},
   {id:'phone',   label:'Telefoon + powerbank',        cat:'essentials'},
-  {id:'cash',    label:'Beetje cash (back-up)',       cat:'essentials'},
   {id:'meds',    label:'Persoonlijke medicatie',      cat:'essentials'},
-  {id:'sleep',   label:'Slaapzak · oordoppen',        cat:'glamping'},
+  {id:'bier',    label:'Bier · crew-voorraad',        cat:'drank'},
+  {id:'stelz',   label:'Stelz · voor de chille zon',  cat:'drank'},
+  {id:'earplugs',label:'Oordoppen',                   cat:'glamping'},
   {id:'towel',   label:'Handdoek + slippers',         cat:'glamping'},
   {id:'rain',    label:'Regenjas (poncho-vrij)',      cat:'weer'},
   {id:'sun',     label:'Zonnebrand · pet · zonnebril',cat:'weer'},
@@ -879,7 +937,6 @@ const PACK = [
   {id:'flag',    label:'Vlag/herkenningspunt',        cat:'crew'},
   {id:'snacks',  label:'Snacks voor in de auto',      cat:'reis'},
   {id:'cable',   label:'USB-C kabel + multi-stekker', cat:'crew'},
-  {id:'wetwipes',label:'Wet wipes · zakdoekjes',      cat:'crew'},
 ];
 function renderPack(){
   const ul = document.getElementById('packList');
@@ -901,6 +958,19 @@ function renderPack(){
   }
 }
 renderPack();
+
+/* ═════════════════════════════════════════════════════════
+   DAY TABS
+   ═════════════════════════════════════════════════════════ */
+document.querySelectorAll('.day-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    const day = tab.getAttribute('data-day');
+    document.querySelectorAll('.day-tab').forEach(t=>t.setAttribute('aria-selected', t===tab?'true':'false'));
+    document.querySelectorAll('.day-block').forEach(b=>{
+      b.classList.toggle('active', b.id === 'day-'+day);
+    });
+  });
+});
 
 /* ═════════════════════════════════════════════════════════
    REVEAL ON SCROLL
