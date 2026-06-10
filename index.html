@@ -210,10 +210,18 @@
     border:3px solid var(--black);
     opacity:0;animation:fadeIn .8s var(--ease) .8s forwards;
   }
+  .hero-countdown{max-width:100%}
   .hc-cell{
     padding:16px 20px 13px;
     border-right:1px solid rgba(132,247,10,.22);
     min-width:86px;text-align:center;position:relative;overflow:hidden;
+    flex:1 1 0;
+  }
+  @media (max-width:480px){
+    .hero-countdown{display:flex;width:100%}
+    .hc-cell{min-width:0;padding:13px 8px 11px}
+    .hc-cell .v{font-size:30px}
+    .hc-cell .l{font-size:8px;letter-spacing:.22em}
   }
   .hc-cell:last-child{border-right:none}
   .hc-cell .v{
